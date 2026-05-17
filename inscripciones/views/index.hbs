@@ -1,0 +1,118 @@
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="bg-light p-5 rounded">
+            <h1 class="display-4"><i class="fas fa-graduation-cap"></i> Sistema de Inscripciones</h1>
+            <p class="lead">Gestion de inscripciones para Ingenieria en Computacion</p>
+            <hr>
+            <p>Grupos: 2808 (1-3 semestre) | 2859 (4-5 semestre) | 2809 (6-9 semestre) | Optativas (10 semestre)</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{totalAlumnos}}</h2>
+                <p>Alumnos Registrados</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{totalProfesores}}</h2>
+                <p>Profesores</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{totalMaterias}}</h2>
+                <p>Materias</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{totalGrupos}}</h2>
+                <p>Grupos</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <i class="fas fa-chalkboard"></i> Grupo 2808
+            </div>
+            <div class="card-body text-center">
+                <h3>{{grupo2808}} Alumnos</h3>
+                <p>1ro a 3er Semestre</p>
+                <a href="/inscripciones?grupo=2808" class="btn btn-primary">Ver Inscripciones</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-chalkboard"></i> Grupo 2859
+            </div>
+            <div class="card-body text-center">
+                <h3>{{grupo2859}} Alumnos</h3>
+                <p>4to a 5to Semestre</p>
+                <a href="/inscripciones?grupo=2859" class="btn btn-success">Ver Inscripciones</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <i class="fas fa-chalkboard"></i> Grupo 2809
+            </div>
+            <div class="card-body text-center">
+                <h3>{{grupo2809}} Alumnos</h3>
+                <p>6to a 9no Semestre</p>
+                <a href="/inscripciones?grupo=2809" class="btn btn-warning">Ver Inscripciones</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-plus"></i> Acciones Rapidas
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <a href="/alumnos/nuevo" class="btn btn-outline-primary w-100 mb-2">
+                            <i class="fas fa-user-plus"></i> Nuevo Alumno
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/profesores/nuevo" class="btn btn-outline-success w-100 mb-2">
+                            <i class="fas fa-chalkboard-user"></i> Nuevo Profesor
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/materias/nuevo" class="btn btn-outline-warning w-100 mb-2">
+                            <i class="fas fa-book"></i> Nueva Materia
+                        </a>
+                    </div>
+                    <div class="col-md-3">
+                        <a href="/inscripciones" class="btn btn-outline-info w-100 mb-2">
+                            <i class="fas fa-list"></i> Lista Inscripciones
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

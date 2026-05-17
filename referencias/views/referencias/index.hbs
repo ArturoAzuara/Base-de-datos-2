@@ -1,0 +1,174 @@
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <i class="fas fa-filter"></i> Filtros de Búsqueda
+    </div>
+    <div class="card-body">
+        <form action="/referencias/buscar" method="POST">
+            <div class="row">
+                <div class="col-md-3 mb-2">
+                    <input type="text" name="titulo" class="form-control" placeholder="Título" value="{{busqueda.titulo}}">
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="id_autor" class="form-select">
+                        <option value="">-- Autor --</option>
+                        {{#each autores}}
+                            <option value="{{this.id_autor}}">{{this.apellido_autor}}, {{this.nombre_autor}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="id_materia" class="form-select">
+                        <option value="">-- Materia --</option>
+                        {{#each materias}}
+                            <option value="{{this.id_materia}}">{{this.materia}} (S{{this.semestre}})</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="semestre" class="form-select">
+                        <option value="">-- Semestre --</option>
+                        <option value="1">1er Semestre</option>
+                        <option value="2">2do Semestre</option>
+                        <option value="3">3er Semestre</option>
+                        <option value="4">4to Semestre</option>
+                        <option value="5">5to Semestre</option>
+                        <option value="6">6to Semestre</option>
+                        <option value="7">7mo Semestre</option>
+                        <option value="8">8vo Semestre</option>
+                        <option value="9">9no Semestre</option>
+                        <option value="10">10mo Semestre</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="grupo" class="form-select">
+                        <option value="">-- Grupo --</option>
+                        <option value="2808">Grupo 2808 (1-3)</option>
+                        <option value="2859">Grupo 2859 (4-5)</option>
+                        <option value="2809">Grupo 2809 (6-9)</option>
+                        <option value="optativas">Optativas (10)</option>
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <select name="id_usuario" class="form-select">
+                        <option value="">-- Alumno --</option>
+                        {{#each usuarios}}
+                            <option value="{{this.id_usuario}}">{{this.nombre_usuario}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+                <div class="col-md-3 mb-2">
+                    <a href="/referencias" class="btn btn-secondary w-100">Limpiar Filtros</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fas fa-list"></i> Referencias Bibliográficas</h2>
+    <a href="/referencias/nueva" class="btn btn-success">
+        <i class="fas fa-plus"></i> Nueva Referencia
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Materia</th>
+            <th>Semestre</th>
+            <th>Editorial</th>
+            <th>Año</th>
+            <th>Agregado por</th>
+            <th>Citas</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        {{#each referencias}}
+            <tr>
+                <td>{{this.id_referencia}}</td>
+                <td>{{this.titulo}}</td>
+                <td>{{this.apellido_autor}}, {{this.nombre_autor}}</td>
+                <td>{{this.materia}}</td>
+                <td>{{this.semestre}}</td>
+                <td>{{this.nombre_editorial}}</td>
+                <td>{{this.fecha_publicacion}}</td>
+                <td>{{this.nombre_usuario}}</td>
+                <td>
+                    <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#citaModal{{this.id_referencia}}">
+                        <i class="fas fa-quote-right"></i> Citar
+                    </button>
+                </td>
+                <td>
+                    <a href="/referencias/editar/{{this.id_referencia}}" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a href="/referencias/eliminar/{{this.id_referencia}}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar esta referencia?')">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </td>
+            </tr>
+
+            <div class="modal fade" id="citaModal{{this.id_referencia}}" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header bg-info text-white">
+                            <h5 class="modal-title">Citar: {{this.titulo}}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Formato:</label>
+                                <select class="form-select" id="formato{{this.id_referencia}}">
+                                    <option value="apa">APA 7</option>
+                                    <option value="ieee">IEEE</option>
+                                    <option value="acm">ACM</option>
+                                    <option value="chicago">Chicago</option>
+                                    <option value="harvard">Harvard</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Cita generada:</label>
+                                <textarea class="form-control" id="citaText{{this.id_referencia}}" rows="4" readonly></textarea>
+                            </div>
+                            <button class="btn btn-success" onclick="copiarCita({{this.id_referencia}})">Copiar al portapapeles</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {{/each}}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    async function generarCita(id, formato) {
+        try {
+            const response = await fetch(`/referencias/cita/${id}/${formato}`);
+            const data = await response.json();
+            document.getElementById(`citaText${id}`).value = data.cita;
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    function copiarCita(id) {
+        const textarea = document.getElementById(`citaText${id}`);
+        textarea.select();
+        document.execCommand('copy');
+        alert('Cita copiada al portapapeles');
+    }
+
+    document.querySelectorAll('[id^="formato"]').forEach(select => {
+        const id = select.id.replace('formato', '');
+        select.addEventListener('change', () => generarCita(id, select.value));
+        generarCita(id, select.value);
+    });
+</script>

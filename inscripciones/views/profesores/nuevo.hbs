@@ -1,0 +1,25 @@
+<h2><i class="fas fa-plus"></i> Nuevo Profesor</h2>
+<hr>
+
+<form method="POST" action="/profesores/nuevo">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre *</label>
+            <input type="text" name="nombre_profesor" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Apellido Paterno *</label>
+            <input type="text" name="app_profesor" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Apellido Materno</label>
+            <input type="text" name="apm_profesor" class="form-control">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Correo *</label>
+            <input type="email" name="correo_profesor" class="form-control" required>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar Profesor</button>
+    <a href="/profesores" class="btn btn-secondary">Cancelar</a>
+</form>

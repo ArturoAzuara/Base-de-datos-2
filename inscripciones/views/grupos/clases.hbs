@@ -1,0 +1,33 @@
+<h2><i class="fas fa-chalkboard"></i> Grupo {{grupo.no_grupo}} - Semestre {{grupo.semestre}}</h2>
+<hr>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>Clave</th>
+            <th>Materia</th>
+            <th>Creditos</th>
+            <th>Tipo</th>
+            <th>Profesor</th>
+            <th>Horario</th>
+            <th>Salon</th>
+        </tr>
+        </thead>
+        <tbody>
+        {{#each clases}}
+            <tr>
+                <td>{{this.id_materia}}</td>
+                <td>{{this.nombre_materia}}</td>
+                <td>{{this.creditos}}</td>
+                <td>{{this.tipo}}</td>
+                <td>{{this.app_profesor}} {{this.nombre_profesor}}</td>
+                <td>{{this.dias}} {{this.hora_inicio}}-{{this.hora_fin}}</td>
+                <td>{{this.salon}}</td>
+            </tr>
+        {{/each}}
+        </tbody>
+    </table>
+</div>
+
+<a href="/grupos" class="btn btn-secondary mt-3">Volver a Grupos</a>

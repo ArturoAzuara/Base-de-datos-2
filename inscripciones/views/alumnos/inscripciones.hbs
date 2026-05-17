@@ -1,0 +1,111 @@
+<h2><i class="fas fa-book"></i> Inscripciones de {{alumno.app_alumno}} {{alumno.nombre_alumno}}</h2>
+<p><strong>No. Cuenta:</strong> {{alumno.no_cuenta}} | <strong>Correo:</strong> {{alumno.correo_alumno}}</p>
+<hr>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                <i class="fas fa-plus"></i> Inscribir Materia
+            </div>
+            <div class="card-body">
+                <form method="POST" action="/alumnos/inscribir">
+                    <input type="hidden" name="id_alumno" value="{{alumno.id_alumno}}">
+                    <div class="mb-3">
+                        <label class="form-label">Seleccionar Clase</label>
+                        <select name="id_clase" class="form-select" required>
+                            <option value="">-- Seleccione una materia --</option>
+                            {{#each clases}}
+                                <option value="{{this.id_clase}}">{{this.nombre_materia}} (Semestre {{this.semestre}}) - {{this.app_profesor}} {{this.nombre_profesor}}</option>
+                            {{/each}}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">Inscribir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <i class="fas fa-list"></i> Materias Inscritas (Actuales)
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                        <tr><th>Materia</th><th>Tipo</th><th>Creditos</th><th>Grupo</th><th>Profesor</th><th></th></tr>
+                        </thead>
+                        <tbody>
+                        {{#each inscripciones}}
+                            <tr>
+                                <td>{{this.nombre_materia}}</td>
+                                <td>{{this.tipo}}</td>
+                                <td>{{this.creditos}}</td>
+                                <td>{{this.no_grupo}}</td>
+                                <td>{{this.app_profesor}} {{this.nombre_profesor}}</td>
+                                <td>
+                                    <a href="/alumnos/cancelar/{{this.id_inscripcion}}" class="btn btn-sm btn-danger" onclick="return confirm('¿Cancelar esta inscripcion?')">
+                                        <i class="fas fa-times"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+                {{#if inscripciones.length}}
+                    <a href="/alumnos/finalizar/{{alumno.id_alumno}}" class="btn btn-primary w-100 mt-3" onclick="return confirm('¿Finalizar inscripcion? No podra modificar las materias seleccionadas')">
+                        <i class="fas fa-check"></i> Finalizar Inscripcion
+                    </a>
+                {{else}}
+                    <button class="btn btn-secondary w-100 mt-3" disabled>No hay materias inscritas</button>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <i class="fas fa-history"></i> Historial de Inscripciones Finalizadas
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                        <tr><th>Fecha</th><th>Materia</th><th>Creditos</th><th>Grupo</th><th>Profesor</th></tr>
+                        </thead>
+                        <tbody>
+                        {{#each historial}}
+                            <tr>
+                                <td>{{formatDate this.fecha_finalizacion}}</td>
+                                <td>{{this.nombre_materia}}</td>
+                                <td>{{this.creditos}}</td>
+                                <td>{{this.no_grupo}}</td>
+                                <td>{{this.app_profesor}} {{this.nombre_profesor}}</td>
+                            </tr>
+                        {{else}}
+                            <tr><td colspan="5" class="text-center">Sin inscripciones finalizadas</td></tr>
+                        {{/each}}
+                        </tbody>
+                    </table>
+                </div>
+                {{#if historial.length}}
+                    <a href="/alumnos/comprobante/{{alumno.id_alumno}}" class="btn btn-success w-100 mt-3" target="_blank">
+                        <i class="fas fa-print"></i> Generar Comprobante de todas las inscripciones finalizadas
+                    </a>
+                {{else}}
+                    <button class="btn btn-secondary w-100 mt-3" disabled>No hay inscripciones finalizadas</button>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="/alumnos" class="btn btn-secondary">Volver a Alumnos</a>
+</div>

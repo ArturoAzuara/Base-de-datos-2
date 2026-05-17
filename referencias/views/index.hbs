@@ -1,0 +1,95 @@
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="bg-light p-5 rounded">
+            <h1 class="display-4"><i class="fas fa-graduation-cap"></i> Sistema de bibliografias</h1>
+            <p class="lead">Proyecto de referencias de Ingeniería en Computación</p>
+            <hr>
+            <p>Generación de citas en APA 7, IEEE, ACM, Chicago y Harvard</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{grupo2808}}</h2>
+                <p>Referencias<br>Grupo 2808 (1ro-3er Semestre)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{grupo2859}}</h2>
+                <p>Referencias<br>Grupo 2859 (4to-5to Semestre)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{grupo2809}}</h2>
+                <p>Referencias<br>Grupo 2809 (6to-9no Semestre)</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body text-center">
+                <h2 class="display-4">{{optativas}}</h2>
+                <p>Referencias<br>Optativas y Artículos</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <i class="fas fa-search"></i> Búsqueda Rápida
+            </div>
+            <div class="card-body">
+                <form action="/referencias/buscar" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Por Grupo</label>
+                        <select name="grupo" class="form-select">
+                            <option value="">-- Seleccionar Grupo --</option>
+                            <option value="2808">Grupo 2808 (1ro a 3er Semestre)</option>
+                            <option value="2859">Grupo 2859 (4to a 5to Semestre)</option>
+                            <option value="2809">Grupo 2809 (6to a 9no Semestre)</option>
+                            <option value="optativas">Optativas y Artículos</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Título</label>
+                        <input type="text" name="titulo" class="form-control" placeholder="Buscar por título...">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <i class="fas fa-clock"></i> Referencias Recientes
+            </div>
+            <div class="card-body">
+                {{#if recientes}}
+                    <ul class="list-group">
+                        {{#each recientes}}
+                            <li class="list-group-item">
+                                <strong>{{this.titulo}}</strong><br>
+                                <small>{{this.apellido_autor}}, {{this.nombre_autor}} | {{this.materia}} (Semestre {{this.semestre}})</small>
+                            </li>
+                        {{/each}}
+                    </ul>
+                {{else}}
+                    <p class="text-muted">No hay referencias registradas</p>
+                {{/if}}
+            </div>
+        </div>
+    </div>
+</div>

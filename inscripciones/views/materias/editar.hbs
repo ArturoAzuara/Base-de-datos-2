@@ -1,0 +1,28 @@
+<h2><i class="fas fa-edit"></i> Editar Materia</h2>
+<hr>
+
+<form method="POST" action="/materias/editar/{{materia.id_materia}}">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Clave</label>
+            <input type="text" class="form-control" value="{{materia.id_materia}}" disabled>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre *</label>
+            <input type="text" name="nombre_materia" class="form-control" value="{{materia.nombre_materia}}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Creditos *</label>
+            <input type="number" name="creditos" class="form-control" value="{{materia.creditos}}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Tipo *</label>
+            <select name="tipo" class="form-select" required>
+                <option value="Obligatorio" {{#ifEq materia.tipo "Obligatorio"}}selected{{/ifEq}}>Obligatorio</option>
+                <option value="Optativa" {{#ifEq materia.tipo "Optativa"}}selected{{/ifEq}}>Optativa</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar Materia</button>
+    <a href="/materias" class="btn btn-secondary">Cancelar</a>
+</form>

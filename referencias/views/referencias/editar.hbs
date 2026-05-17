@@ -1,0 +1,61 @@
+<h2><i class="fas fa-edit"></i> Editar Referencia</h2>
+<hr>
+
+<form method="POST" action="/referencias/editar/{{referencia.id_referencia}}">
+    <div class="row">
+        <div class="col-md-12 mb-3">
+            <label class="form-label">Título *</label>
+            <input type="text" name="titulo" class="form-control" value="{{referencia.titulo}}" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Autor *</label>
+            <select name="id_autor" class="form-select" required>
+                <option value="">Seleccione un autor</option>
+                {{#each autores}}
+                    <option value="{{this.id_autor}}" {{#if (eq this.id_autor ../referencia.id_autor)}}selected{{/if}}>{{this.apellido_autor}}, {{this.nombre_autor}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Editorial *</label>
+            <select name="id_editorial" class="form-select" required>
+                <option value="">Seleccione una editorial</option>
+                {{#each editoriales}}
+                    <option value="{{this.id_editorial}}" {{#if (eq this.id_editorial ../referencia.id_editorial)}}selected{{/if}}>{{this.nombre_editorial}} ({{this.pais}})</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Materia *</label>
+            <select name="id_materia" class="form-select" required>
+                <option value="">Seleccione una materia</option>
+                {{#each materias}}
+                    <option value="{{this.id_materia}}" {{#if (eq this.id_materia ../referencia.id_materia)}}selected{{/if}}>{{this.materia}} - Semestre {{this.semestre}} ({{this.area}})</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Usuario *</label>
+            <select name="id_usuario" class="form-select" required>
+                <option value="">Seleccione un usuario</option>
+                {{#each usuarios}}
+                    <option value="{{this.id_usuario}}" {{#if (eq this.id_usuario ../referencia.id_usuario)}}selected{{/if}}>{{this.nombre_usuario}}</option>
+                {{/each}}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Tema</label>
+            <input type="text" name="tema" class="form-control" value="{{referencia.tema}}">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Año de Publicación</label>
+            <input type="number" name="fecha_publicacion" class="form-control" value="{{referencia.fecha_publicacion}}">
+        </div>
+        <div class="col-md-12 mb-3">
+            <label class="form-label">URL</label>
+            <input type="url" name="url" class="form-control" value="{{referencia.url}}">
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar Referencia</button>
+    <a href="/referencias" class="btn btn-secondary">Cancelar</a>
+</form>

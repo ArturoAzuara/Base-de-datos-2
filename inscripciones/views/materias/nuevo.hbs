@@ -1,0 +1,28 @@
+<h2><i class="fas fa-plus"></i> Nueva Materia</h2>
+<hr>
+
+<form method="POST" action="/materias/nuevo">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Clave *</label>
+            <input type="text" name="id_materia" class="form-control" maxlength="4" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Nombre *</label>
+            <input type="text" name="nombre_materia" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Creditos *</label>
+            <input type="number" name="creditos" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Tipo *</label>
+            <select name="tipo" class="form-select" required>
+                <option value="Obligatorio">Obligatorio</option>
+                <option value="Optativa">Optativa</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar Materia</button>
+    <a href="/materias" class="btn btn-secondary">Cancelar</a>
+</form>

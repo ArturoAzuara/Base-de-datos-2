@@ -1,0 +1,64 @@
+<div class="card">
+    <div class="card-header bg-primary text-white text-center">
+        <h3>UNIVERSIDAD NACIONAL AUTONOMA DE MEXICO</h3>
+        <h4>FES ARAGON</h4>
+        <h5>Ingenieria en Computacion</h5>
+        <h4>COMPROBANTE DE INSCRIPCION</h4>
+    </div>
+    <div class="card-body">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <p><strong>Fecha de emision:</strong> {{formatDate fecha}}</p>
+                <p><strong>No. Cuenta:</strong> {{alumno.no_cuenta}}</p>
+                <p><strong>Alumno:</strong> {{alumno.app_alumno}} {{alumno.apm_alumno}} {{alumno.nombre_alumno}}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Correo:</strong> {{alumno.correo_alumno}}</p>
+                <p><strong>Total de Creditos:</strong> {{totalCreditos}}</p>
+                <p><strong>Materias inscritas:</strong> {{inscripciones.length}}</p>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                <tr>
+                    <th>Materia</th>
+                    <th>Tipo</th>
+                    <th>Creditos</th>
+                    <th>Grupo</th>
+                    <th>Profesor</th>
+                </tr>
+                </thead>
+                <tbody>
+                {{#each inscripciones}}
+                    <tr>
+                        <td>{{this.nombre_materia}}</td>
+                        <td>{{this.tipo}}</td>
+                        <td>{{this.creditos}}</td>
+                        <td>{{this.no_grupo}}</td>
+                        <td>{{this.app_profesor}} {{this.nombre_profesor}} {{this.apm_profesor}}</td>
+                    </tr>
+                {{/each}}
+                </tbody>
+                <tfoot>
+                <tr><th colspan="2">Total Creditos: {{totalCreditos}}</th><th colspan="3"></th></tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-12 text-center">
+                <p>Este comprobante es valido unicamente para el semestre actual</p>
+                <p>___________________________</p>
+                <p>Firma del Alumno</p>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer text-center">
+        <button onclick="window.print()" class="btn btn-primary">
+            <i class="fas fa-print"></i> Imprimir Comprobante
+        </button>
+        <a href="/alumnos/inscripciones/{{alumno.id_alumno}}" class="btn btn-secondary">Volver</a>
+    </div>
+</div>

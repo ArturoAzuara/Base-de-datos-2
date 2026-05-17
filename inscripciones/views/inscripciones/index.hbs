@@ -1,0 +1,78 @@
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <i class="fas fa-filter"></i> Filtros de Busqueda
+    </div>
+    <div class="card-body">
+        <form method="GET" action="/inscripciones">
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <select name="grupo" class="form-select">
+                        <option value="">-- Grupo --</option>
+                        <option value="2808" {{#ifEq busqueda.grupo "2808"}}selected{{/ifEq}}>Grupo 2808 (1-3 Semestre)</option>
+                        <option value="2859" {{#ifEq busqueda.grupo "2859"}}selected{{/ifEq}}>Grupo 2859 (4-5 Semestre)</option>
+                        <option value="2809" {{#ifEq busqueda.grupo "2809"}}selected{{/ifEq}}>Grupo 2809 (6-9 Semestre)</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <select name="semestre" class="form-select">
+                        <option value="">-- Semestre --</option>
+                        <option value="1">1er Semestre</option>
+                        <option value="2">2do Semestre</option>
+                        <option value="3">3er Semestre</option>
+                        <option value="4">4to Semestre</option>
+                        <option value="5">5to Semestre</option>
+                        <option value="6">6to Semestre</option>
+                        <option value="7">7mo Semestre</option>
+                        <option value="8">8vo Semestre</option>
+                        <option value="9">9no Semestre</option>
+                        <option value="10">10mo Semestre</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <select name="id_alumno" class="form-select">
+                        <option value="">-- Alumno --</option>
+                        {{#each alumnos}}
+                            <option value="{{this.id_alumno}}" {{#ifEq this.id_alumno ../busqueda.id_alumno}}selected{{/ifEq}}>{{this.no_cuenta}} - {{this.app_alumno}} {{this.nombre_alumno}}</option>
+                        {{/each}}
+                    </select>
+                </div>
+                <div class="col-md-12 mb-2">
+                    <button type="submit" class="btn btn-primary w-100">Buscar</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2><i class="fas fa-list"></i> Inscripciones</h2>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Alumno</th>
+            <th>No. Cuenta</th>
+            <th>Materia</th>
+            <th>Grupo</th>
+            <th>Creditos</th>
+            <th>Fecha</th>
+        </tr>
+        </thead>
+        <tbody>
+        {{#each inscripciones}}
+            <tr>
+                <td>{{this.id_inscripcion}}</td>
+                <td>{{this.app_alumno}} {{this.apm_alumno}} {{this.nombre_alumno}}</td>
+                <td>{{this.no_cuenta}}</td>
+                <td>{{this.nombre_materia}}</td>
+                <td>{{this.no_grupo}}</td>
+                <td>{{this.creditos}}</td>
+                <td>{{formatDate this.fecha_incripcion}}</td>
+            </tr>
+        {{/each}}
+        </tbody>
+    </table>
+</div>
